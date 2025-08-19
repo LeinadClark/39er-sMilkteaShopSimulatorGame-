@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>39er's Milktea Shop</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <header>
+      <h1>39er's Milktea Shop <span class="tagline">Masarap na Milktea!</span></h1>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span>₱</span>
+          <span id="peso-count">100</span>
+        </div>
+        <div class="stat-item">
+          <span>Milktea Ready:</span>
+          <span id="milktea-count">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Customers Served:</span>
+          <span id="customer-count">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Customers Lost:</span>
+          <span id="customer-lost-count">0</span>
+        </div>
+      </div>
+      
+      <!-- Hard Mode Toggle -->
+      <div class="hard-mode-toggle">
+        <button id="btn-hard-mode" class="btn-hard-mode">Enable Hard Mode</button>
+      </div>
+    </header>
+    
+    <div class="game-panels">
+      <!-- Shop Panel -->
+      <div class="panel" id="shop-panel">
+        <div class="panel-header" id="shop-panel-header">
+          <h2>Shop Counter</h2>
+          <button id="btn-toggle-floating" class="btn-float" title="Toggle floating mode">📌</button>
+        </div>
+        <div class="shop-area">
+          <div id="counter"></div>
+          <div id="customer-area"></div>
+        </div>
+        <button id="btn-serve-customer" class="btn-primary" disabled>Serve Customer</button>
+      </div>
+      
+      <!-- Preparation Panel -->
+      <div class="panel" id="preparation-panel">
+        <h2>Milktea Preparation</h2>
+        <div class="preparation-area">
+          <div class="preparation-step" id="step-milk">
+            <div class="step-label">1. Add Milk</div>
+            <div class="step-visual"></div>
+          </div>
+          <div class="preparation-step" id="step-tea">
+            <div class="step-label">2. Add Tea</div>
+            <div class="step-visual"></div>
+          </div>
+          <div class="preparation-step" id="step-pearls">
+            <div class="step-label">3. Add Pearls</div>
+            <div class="step-visual"></div>
+          </div>
+          <div class="preparation-step" id="step-cup">
+            <div class="step-label">4. Pour in Cup</div>
+            <div class="step-visual"></div>
+          </div>
+        </div>
+        
+        <!-- Flavor selection - moved here -->
+        <div class="flavor-selection" id="flavor-selection">
+          <h3>Select Flavor</h3>
+          <div class="flavor-options">
+            <div class="flavor-option" data-flavor="strawberry">
+              <div class="flavor-icon">🍓</div>
+              <div class="flavor-name">Strawberry</div>
+            </div>
+            <div class="flavor-option" data-flavor="mango">
+              <div class="flavor-icon">🥭</div>
+              <div class="flavor-name">Mango Cheese Cake</div>
+            </div>
+            <div class="flavor-option" data-flavor="cookies">
+              <div class="flavor-icon">🍪</div>
+              <div class="flavor-name">Cookies and Cream</div>
+            </div>
+            <div class="flavor-option" data-flavor="okinawa">
+              <div class="flavor-icon">🍵</div>
+              <div class="flavor-name">Okinawa</div>
+            </div>
+            <div class="flavor-option" data-flavor="wintermelon">
+              <div class="flavor-icon">🍈</div>
+              <div class="flavor-name">Wintermelon</div>
+            </div>
+          </div>
+        </div>
+        
+        <button id="btn-make-milktea" class="btn-primary">Make Milktea</button>
+        <div id="preparation-status">Ready to prepare!</div>
+      </div>
+      
+      <!-- Ingredients Panel -->
+      <div class="panel" id="ingredients-panel">
+        <h2>Ingredients</h2>
+        <div class="ingredients-grid">
+          <div class="ingredient-card">
+            <div class="ingredient-icon milk-icon">🥛</div>
+            <div class="ingredient-name">Milk</div>
+            <div class="ingredient-count"><span id="milk-count">10</span> cups</div>
+            <button id="btn-buy-milk" class="btn-small">Buy (₱20)</button>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-icon tea-icon">🍵</div>
+            <div class="ingredient-name">Tea</div>
+            <div class="ingredient-count"><span id="tea-count">10</span> bags</div>
+            <button id="btn-buy-tea" class="btn-small">Buy (₱15)</button>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-icon pearls-icon">⚫</div>
+            <div class="ingredient-name">Pearls</div>
+            <div class="ingredient-count"><span id="pearls-count">20</span> servings</div>
+            <button id="btn-buy-pearls" class="btn-small">Buy (₱25)</button>
+          </div>
+          <div class="ingredient-card">
+            <div class="ingredient-icon cups-icon">🥤</div>
+            <div class="ingredient-name">Cups</div>
+            <div class="ingredient-count"><span id="cups-count">5</span> pcs</div>
+            <button id="btn-buy-cups" class="btn-small">Buy (₱10)</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Dialogue Panel -->
+      <div class="panel" id="dialogue-panel">
+        <h2>Customer Dialogue</h2>
+        <div class="dialogue-section">
+          <h3>Order Messages</h3>
+          <div class="dialogue-list" id="order-messages-list">
+            <!-- Order messages will be listed here -->
+          </div>
+          <div class="dialogue-input">
+            <input type="text" id="new-order-message" placeholder="Add new order message...">
+            <button id="btn-add-order-message" class="btn-small">Add</button>
+          </div>
+        </div>
+        <div class="dialogue-section">
+          <h3>Thank You Messages</h3>
+          <div class="dialogue-list" id="thanks-messages-list">
+            <!-- Thank you messages will be listed here -->
+          </div>
+          <div class="dialogue-input">
+            <input type="text" id="new-thanks-message" placeholder="Add new thank you message...">
+            <button id="btn-add-thanks-message" class="btn-small">Add</button>
+          </div>
+        </div>
+        <div class="dialogue-section">
+          <h3>Impatient Messages</h3>
+          <div class="dialogue-list" id="impatient-messages-list">
+            <!-- Impatient messages will be listed here -->
+          </div>
+          <div class="dialogue-input">
+            <input type="text" id="new-impatient-message" placeholder="Add new impatient message...">
+            <button id="btn-add-impatient-message" class="btn-small">Add</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Upgrades Panel -->
+      <div class="panel" id="upgrades-panel">
+        <h2>Upgrades</h2>
+        <button id="btn-toggle-upgrades" class="btn-toggle">Show Advanced Upgrades</button>
+        
+        <div class="upgrades-grid">
+          <div class="upgrade-card" id="upgrade-blender">
+            <div class="upgrade-icon">🔄</div>
+            <div class="upgrade-name">New Blender</div>
+            <div class="upgrade-effect">+20% speed</div>
+            <button id="btn-new-blender" class="btn-upgrade">Buy (₱100)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-premium">
+            <div class="upgrade-icon">⭐</div>
+            <div class="upgrade-name">Premium Ingredients</div>
+            <div class="upgrade-effect">+₱5 per sale</div>
+            <button id="btn-premium-ingredients" class="btn-upgrade">Buy (₱150)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-auto">
+            <div class="upgrade-icon">🤖</div>
+            <div class="upgrade-name">Auto Server</div>
+            <div class="upgrade-effect">Auto sells</div>
+            <button id="btn-auto-server" class="btn-upgrade">Buy (₱200)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-expansion">
+            <div class="upgrade-icon">🏪</div>
+            <div class="upgrade-name">Shop Expansion</div>
+            <div class="upgrade-effect">+2 customers</div>
+            <button id="btn-shop-expansion" class="btn-upgrade">Buy (₱250)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-social">
+            <div class="upgrade-icon">📱</div>
+            <div class="upgrade-name">Social Media Promo</div>
+            <div class="upgrade-effect">+30% customers</div>
+            <button id="btn-social-media" class="btn-upgrade">Buy (₱300)</button>
+          </div>
+        </div>
+        
+        <!-- Advanced Upgrades (hidden initially) -->
+        <div class="upgrades-grid" id="advanced-upgrades">
+          <div class="upgrade-card" id="upgrade-loyalty">
+            <div class="upgrade-icon">🎁</div>
+            <div class="upgrade-name">Loyalty Program</div>
+            <div class="upgrade-effect">+50% patience</div>
+            <button id="btn-loyalty-program" class="btn-upgrade">Buy (₱350)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-faster">
+            <div class="upgrade-icon">⚡</div>
+            <div class="upgrade-name">Faster Blender</div>
+            <div class="upgrade-effect">+50% speed</div>
+            <button id="btn-faster-blender" class="btn-upgrade">Buy (₱400)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-bulk">
+            <div class="upgrade-icon">📦</div>
+            <div class="upgrade-name">Bulk Ingredients</div>
+            <div class="upgrade-effect">2x ingredients</div>
+            <button id="btn-bulk-ingredients" class="btn-upgrade">Buy (₱450)</button>
+          </div>
+          <div class="upgrade-card" id="upgrade-delivery">
+            <div class="upgrade-icon">🛵</div>
+            <div class="upgrade-name">Delivery Service</div>
+            <div class="upgrade-effect">Passive income</div>
+            <button id="btn-delivery-service" class="btn-upgrade">Buy (₱500)</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Analytics Panel -->
+      <div class="panel" id="analytics-panel">
+        <h2>Business Analytics <span class="tagline">Kumikitang Kabuhayan!</span></h2>
+        
+        <div class="analytics-summary">
+          <h3>Business Summary</h3>
+          <div class="analytics-insights">
+            <ul id="business-insights">
+              <!-- Business insights will be listed here -->
+            </ul>
+          </div>
+        </div>
+        
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-label">Total Sales</div>
+            <div class="analytics-value" id="total-sales">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Milktea Made</div>
+            <div class="analytics-value" id="total-milktea-made">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Ingredients Used</div>
+            <div class="analytics-value" id="total-ingredients-used">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Upgrades Purchased</div>
+            <div class="analytics-value" id="total-upgrades">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Customer Satisfaction</div>
+            <div class="analytics-value" id="customer-satisfaction">100%</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Avg Sale Value</div>
+            <div class="analytics-value" id="avg-sale-value">0₱</div>
+          </div>
+        </div>
+        
+        <div class="charts-container">
+          <div class="chart-section">
+            <h3>Recent Sales</h3>
+            <div id="sales-chart" class="chart"></div>
+          </div>
+          <div class="chart-section">
+            <h3>Customer Retention</h3>
+            <div id="customer-chart" class="chart"></div>
+          </div>
+          <div class="chart-section">
+            <h3>Hourly Revenue</h3>
+            <div id="revenue-chart" class="chart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hard-mode-toggle" class="hard-mode-toggle">Hard Mode: OFF</div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Load sound system first, then game.js -->
+  <script src="sound-system.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+  

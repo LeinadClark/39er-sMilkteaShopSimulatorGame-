@@ -1,0 +1,1306 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fff9e6;
+  font-family: "Poppins", -apple-system, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  color: #4a3520;
+}
+
+.game-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #8c5e58;
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  line-height: 40px;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 0 #d9a566;
+}
+
+.tagline {
+  font-size: 18px;
+  color: #d9a566;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.game-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+}
+
+.panel {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Add styles for the draggable header */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #d9a566;
+  cursor: default;
+}
+
+#shop-panel.floating .panel-header {
+  cursor: move;
+  user-select: none;
+  background-color: #f5e6cb;
+  margin: -15px -15px 15px -15px;
+  padding: 15px;
+  border-radius: 8px 8px 0 0;
+}
+
+#shop-panel.floating.dragging .panel-header {
+  cursor: grabbing;
+}
+
+.panel-header h2 {
+  color: #8c5e58;
+  font-size: 20px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+h2 {
+  color: #8c5e58;
+  font-size: 20px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #d9a566;
+}
+
+h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #8c5e58;
+}
+
+/* Shop Panel */
+#shop-panel {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  transition: all 0.3s ease;
+}
+
+#shop-panel.dragging {
+  opacity: 0.9;
+  transition: none;
+}
+
+#shop-panel.floating {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 350px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 2px solid #d9a566;
+}
+
+.btn-float {
+  background-color: #d9a566;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-float:hover {
+  background-color: #c89550;
+  transform: translateY(-2px);
+}
+
+.btn-float.active {
+  background-color: #8c5e58;
+}
+
+/* Updated shop area and counter styles */
+.shop-area {
+  height: 200px;
+  position: relative;
+  background-color: #f5e6cb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#counter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background-color: #8c5e58;
+  border-top: 5px solid #d9a566;
+  z-index: 10; /* Ensure counter is above customers */
+}
+
+#customer-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 40px; /* Leave space for counter */
+  z-index: 5; /* Below counter */
+}
+
+/* Customer styles */
+.customer {
+  position: absolute;
+  width: 30px;
+  height: 60px;
+  bottom: 0; /* Position at bottom of customer area */
+  transition: left 0.5s ease;
+  z-index: 5;
+}
+
+/* Speech bubble adjustments */
+.customer-bubble {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 15; /* Ensure bubbles are above counter */
+}
+
+/* Queue position indicators */
+.queue-position {
+  position: absolute;
+  bottom: 5px;
+  width: 20px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #fff;
+  z-index: 4;
+}
+
+/* Preparation Panel */
+#preparation-panel {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.preparation-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.preparation-step {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.step-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.step-visual {
+  height: 60px;
+  background-color: #fff;
+  border-radius: 4px;
+  border: 1px dashed #ccc;
+}
+
+.step-visual.active {
+  background-color: #d9a566;
+  border: 1px solid #8c5e58;
+  animation: pulse 1s infinite;
+}
+
+#preparation-status {
+  text-align: center;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Flavor selection in hard mode */
+.flavor-selection {
+  display: none;
+  margin-top: 15px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.flavor-selection.visible {
+  display: block;
+}
+
+.flavor-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.flavor-option {
+  background-color: #fff;
+  border: 2px solid #d9a566;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flavor-option:hover {
+  background-color: #fff3e0;
+}
+
+.flavor-option.selected {
+  background-color: #d9a566;
+  color: white;
+}
+
+.flavor-icon {
+  font-size: 20px;
+  margin-bottom: 0px;
+}
+
+.flavor-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Ingredients Panel */
+#ingredients-panel {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ingredient-card {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.ingredient-icon {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.ingredient-name {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.ingredient-count {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Hard mode ingredients - now part of the ingredients panel but hidden by default */
+.flavor-ingredients {
+  display: none;
+  margin-top: 15px;
+  border-top: 2px dashed #d9a566;
+  padding-top: 15px;
+}
+
+.flavor-ingredients.visible {
+  display: block;
+}
+
+.flavor-ingredients h3 {
+  margin-bottom: 15px;
+  color: #ff5252;
+}
+
+.flavor-ingredients-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Dialogue Panel */
+#dialogue-panel {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.dialogue-section {
+  margin-bottom: 15px;
+}
+
+.dialogue-list {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.dialogue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.dialogue-item:last-child {
+  border-bottom: none;
+}
+
+.dialogue-text {
+  flex-grow: 1;
+  margin-right: 10px;
+}
+
+.dialogue-delete {
+  color: #ff5252;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.dialogue-input {
+  display: flex;
+  gap: 10px;
+}
+
+.dialogue-input input {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Upgrades Panel */
+#upgrades-panel {
+  grid-column: 2 / 4;
+  grid-row: 2 / 3;
+}
+
+.btn-toggle {
+  background-color: #8c5e58;
+  color: #fff;
+  padding: 8px 16px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-toggle:hover {
+  background-color: #a06b63;
+}
+
+.upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#advanced-upgrades {
+  display: none;
+}
+
+.upgrade-card {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.upgrade-card.purchased .btn-upgrade {
+  background-color: #4caf50;
+  cursor: default;
+}
+
+.upgrade-card.purchased .btn-upgrade:hover {
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.upgrade-icon {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.upgrade-name {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.upgrade-effect {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #8c5e58;
+}
+
+/* Hard mode toggle */
+.hard-mode-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #ff5252;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 28px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hard-mode-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hard-mode-toggle.active {
+  background-color: #d32f2f;
+}
+
+/* Analytics Panel */
+#analytics-panel {
+  grid-column: 1 / 4;
+  grid-row: 3 / 4;
+}
+
+.analytics-summary {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.analytics-insights ul {
+  padding-left: 20px;
+}
+
+.analytics-insights li {
+  margin-bottom: 8px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.analytics-card {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.analytics-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.analytics-value {
+  font-size: 18px;
+  color: #8c5e58;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0px;
+}
+
+.chart-section {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.chart {
+  height: 10x;
+  background-color: #fff;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-bar {
+  position: absolute;
+  bottom:10;
+  background-color: #d9a566;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.3s ease;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #d9a566;
+  color: #fff;
+  padding: 10px 20px;
+  width: 100%;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-small {
+  background-color: #8c5e58;
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-upgrade {
+  background-color: #8c5e58;
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 12px;
+  width: 100%;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-small:hover:not(:disabled),
+.btn-upgrade:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-small:active:not(:disabled),
+.btn-upgrade:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Customer styles */
+.customer {
+  position: absolute;
+  width: 30px;
+  height: 60px;
+  transition: left 0.5s ease;
+}
+
+.customer-body {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  background-color: #4a3520;
+}
+
+.customer-head {
+  position: absolute;
+  bottom: 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.customer-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.customer-eyes {
+  display: flex;
+  gap: 8px;
+}
+
+.customer-eye {
+  width: 4px;
+  height: 4px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.customer-mouth {
+  width: 10px;
+  height: 5px;
+  margin-top: 5px;
+  border-bottom: 2px solid #000;
+}
+
+.customer-mouth.happy {
+  border-radius: 0 0 10px 10px;
+}
+
+.customer-mouth.sad {
+  border-radius: 10px 10px 0 0;
+}
+
+/* Customer clothing styles */
+.customer-clothing {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+}
+
+.customer-shirt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 20px;
+  border-radius: 5px 5px 0 0;
+}
+
+.customer-pants {
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  width: 20px;
+  height: 15px;
+}
+
+/* Customer hair styles */
+/* Enhanced customer appearance styles */
+/* Hair styles */
+.customer-hair {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 30px;
+  height: 15px;
+  z-index: 3;
+}
+
+.customer-hair.style1 {
+  border-radius: 10px 10px 0 0;
+  height: 12px;
+}
+
+.customer-hair.style2 {
+  border-radius: 50% 50% 0 0;
+  height: 10px;
+}
+
+.customer-hair.style3 {
+  border-radius: 0;
+  height: 5px;
+}
+
+.customer-hair.style4 {
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  left: 7px;
+}
+
+.customer-hair.style5 {
+  height: 18px;
+  width: 30px;
+  border-radius: 15px 15px 0 0;
+}
+
+.customer-hair.style6 {
+  height: 8px;
+  width: 30px;
+  border-radius: 2px 2px 0 0;
+}
+
+.customer-hair.style7 {
+  height: 15px;
+  width: 20px;
+  left: 5px;
+  border-radius: 10px 10px 0 0;
+}
+
+.customer-hair.style8 {
+  height: 20px;
+  width: 30px;
+  border-radius: 15px 15px 0 0;
+  top: -10px;
+}
+
+/* Hair colors */
+.customer-hair.blonde {
+  background-color: #f5d742;
+}
+
+.customer-hair.brown {
+  background-color: #8d6e63;
+}
+
+.customer-hair.black {
+  background-color: #37474f;
+}
+
+.customer-hair.red {
+  background-color: #c62828;
+}
+
+.customer-hair.gray {
+  background-color: #9e9e9e;
+}
+
+.customer-hair.pink {
+  background-color: #ec407a;
+}
+
+.customer-hair.blue {
+  background-color: #42a5f5;
+}
+
+.customer-hair.green {
+  background-color: #66bb6a;
+}
+
+/* Clothing styles */
+.customer-clothing {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+}
+
+.customer-clothing.red {
+  background-color: #e53935;
+}
+
+.customer-clothing.blue {
+  background-color: #1e88e5;
+}
+
+.customer-clothing.green {
+  background-color: #43a047;
+}
+
+.customer-clothing.purple {
+  background-color: #8e24aa;
+}
+
+.customer-clothing.orange {
+  background-color: #fb8c00;
+}
+
+.customer-clothing.teal {
+  background-color: #00897b;
+}
+
+.customer-clothing.pink {
+  background-color: #d81b60;
+}
+
+.customer-clothing.brown {
+  background-color: #6d4c41;
+}
+
+/* Clothing patterns */
+.customer-clothing.pattern1::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.customer-clothing.pattern2::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 30px;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.customer-clothing.pattern3::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+/* Accessories */
+.customer-accessory {
+  position: absolute;
+  z-index: 12;
+}
+
+.customer-glasses {
+  width: 20px;
+  height: 6px;
+  border: 1px solid #000;
+  border-radius: 2px;
+  top: 10px;
+  left: 5px;
+}
+
+.customer-hat {
+  width: 24px;
+  height: 8px;
+  background-color: #795548;
+  border-radius: 3px 3px 0 0;
+  top: -12px;
+  left: 3px;
+}
+
+.customer-bow {
+  width: 10px;
+  height: 5px;
+  background-color: #e91e63;
+  border-radius: 2px;
+  top: -2px;
+  left: 10px;
+}
+.customer-bubble {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.customer-bubble.angry {
+  background-color: #ffebee;
+  border: 1px solid #ffcdd2;
+  color: #c62828;
+}
+
+.customer-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 25px;
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  transform: rotate(45deg);
+}
+
+.customer-bubble.angry::after {
+  background-color: #ffebee;
+}
+
+/* Customer holding milktea */
+.customer-milktea {
+  position: absolute;
+  width: 15px;
+  height: 22px;
+  background-color: #fff;
+  border-radius: 2px;
+  bottom: 25px;
+  right: -10px;
+  transition: left 0.5s ease;
+}
+
+.customer-milktea-liquid {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 15px;
+  background-color: #8b4513;
+  border-radius: 1px;
+}
+
+/* Different milktea colors for flavors */
+.customer-milktea-liquid.strawberry {
+  background-color: #ffb7c5;
+}
+
+.customer-milktea-liquid.mango {
+  background-color: #ffdb58;
+}
+
+.customer-milktea-liquid.cookies {
+  background-color: #6b4226;
+}
+
+.customer-milktea-liquid.okinawa {
+  background-color: #8b4513;
+}
+
+.customer-milktea-liquid.wintermelon {
+  background-color: #a8e4a0;
+}
+
+.customer-milktea-straw {
+  position: absolute;
+  top: -8px;
+  left: 6px;
+  width: 3px;
+  height: 12px;
+  background-color: #ff69b4;
+}
+
+.customer-milktea-pearls {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 3px;
+  height: 3px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.customer-milktea-pearls:nth-child(2) {
+  left: 8px;
+  bottom: 6px;
+}
+
+/* Updated customer temperature indicator to be a clock-like circle */
+/* Updated customer temperature indicator styles */
+.customer-temperature {
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  z-index: 11;
+  background-color: transparent;
+ /* border: 1px solid rgba(0, 0, 0, 0.2); removed border*/ 
+  overflow: hidden;
+}
+
+.temperature-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  transition: background-color 0.5s ease;
+}
+/* Floating pesos animation */
+.floating-pesos {
+  position: absolute;
+  color: #4caf50;
+  font-weight: bold;
+  font-size: 20px;
+  z-index: 100;
+  pointer-events: none;
+  transition: top 1s ease, opacity 1s ease;
+  text-shadow: 0 0 3px white;
+}
+
+/* Auto server indicator */
+.auto-server-indicator {
+  position: absolute;
+  font-size: 24px;
+  z-index: 100;
+  transition: top 0.5s ease;
+}
+
+/* Milktea styles */
+.milktea {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  background-color: #fff;
+  border-radius: 2px;
+}
+
+.milktea-liquid {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 20px;
+  background-color: #8b4513;
+  border-radius: 1px;
+}
+
+/* Different milktea colors for flavors */
+.milktea-liquid.strawberry {
+  background-color: #ffb7c5;
+}
+
+.milktea-liquid.mango {
+  background-color: #ffdb58;
+}
+
+.milktea-liquid.cookies {
+  background-color: #6b4226;
+}
+
+.milktea-liquid.okinawa {
+  background-color: #8b4513;
+}
+
+.milktea-liquid.wintermelon {
+  background-color: #a8e4a0;
+}
+
+.milktea-straw {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  width: 4px;
+  height: 15px;
+  background-color: #ff69b4;
+}
+
+.milktea-pearls {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: 4px;
+  height: 4px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.milktea-pearls:nth-child(2) {
+  left: 11px;
+  bottom: 8px;
+}
+
+/* Animation for preparation steps */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+  .game-panels {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #shop-panel {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  #preparation-panel {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  #ingredients-panel {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+  }
+
+  #dialogue-panel {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+
+  #upgrades-panel {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+
+  #analytics-panel {
+    grid-column: 1 / 3;
+    grid-row: 4 / 5;
+  }
+
+  .upgrades-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .charts-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .flavor-ingredients-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .game-panels {
+    grid-template-columns: 1fr;
+  }
+
+  #shop-panel,
+  #preparation-panel,
+  #ingredients-panel,
+  #dialogue-panel,
+  #upgrades-panel,
+  #analytics-panel {
+    grid-column: 1;
+  }
+
+  #shop-panel {
+    grid-row: 1;
+  }
+
+  #preparation-panel {
+    grid-row: 2;
+  }
+
+  #ingredients-panel {
+    grid-row: 3;
+  }
+
+  #dialogue-panel {
+    grid-row: 4;
+  }
+
+  #upgrades-panel {
+    grid-row: 5;
+  }
+
+  #analytics-panel {
+    grid-row: 6;
+  }
+
+  .upgrades-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #shop-panel.floating {
+    width: calc(100% - 40px);
+  }
+
+  .flavor-ingredients-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Hard mode styles */
+body.hard-mode {
+  background-color: #ffe0e0;
+}
+
+body.hard-mode .panel {
+  border: 2px solid #ff5252;
+}
+
+body.hard-mode h2 {
+  color: #d32f2f;
+  border-bottom-color: #ff5252;
+}
+
+/* Flavor selection when shop is floating */
+.flavor-selection.floating {
+  position: fixed;
+  z-index: 999;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 2px solid #d9a566;
+  border-radius: 8px;
+  margin-top: 0; /* Remove any margin to ensure it sits directly below the shop panel */
+  padding: 10px;
+}
+
